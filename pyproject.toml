@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-scraper-pipeline"
+version = "1.0.0"
+description = "Config-driven web scraping pipeline: polite fetching (robots, rate limits, retries), pagination, validation, dedupe, change tracking and CSV/SQLite export"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "pyyaml>=6",
+  "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
+
+[project.scripts]
+web-scraper-pipeline = "scrapekit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.html", "*.css", "*.js", "*.json", "*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008", "B905"]  # FastAPI Depends()/File() defaults are idiomatic
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]

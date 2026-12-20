@@ -1,0 +1,19 @@
+# books.toscrape.com is a public sandbox built for scraping practice.
+name: books
+start_urls: ["https://books.toscrape.com/catalogue/page-1.html"]
+item: "article.product_pod"
+key: url
+next_page: "li.next a"
+max_pages: 5
+required: [title, price, url]
+fields:
+  title: {css: "h3 a", attr: title}
+  url:   {css: "h3 a", attr: href, transform: [absolute_url]}
+  price: {css: "p.price_color", transform: [number]}
+  rating:
+    css: "p.star-rating"
+    attr: class
+    transform: [strip]
+    map: {"star-rating One": 1, "star-rating Two": 2, "star-rating Three": 3,
+          "star-rating Four": 4, "star-rating Five": 5}
+  in_stock: {css: "p.instock.availability", transform: [strip]}
